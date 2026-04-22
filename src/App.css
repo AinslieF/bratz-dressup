@@ -1,0 +1,1200 @@
+@import url('https://fonts.googleapis.com/css2?family=Irish+Grover&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+@font-face {
+  font-family: "Cheri";
+  src: url("./assets/fonts/Cheri.ttf") format("truetype");
+}
+
+.app {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  display: flex;
+  justify-content: center;
+}
+
+.app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(35, 0, 22, 0.08),
+    rgba(25, 0, 18, 0.12)
+  );
+  pointer-events: none;
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+  width: min(1280px, 100%);
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 24px 28px;
+  padding: 24px;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+/* LEFT */
+
+.closet-shell {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.title-block {
+  margin-bottom: 2px;
+}
+
+.fashion-title {
+  margin: 0;
+  font-size: 80px;
+  line-height: 0.88;
+  font-weight: 1000;
+  font-family: "Cheri", cursive;
+  color: #ffd9f0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 10px rgba(255, 199, 232, 0.95),
+    0 0 24px rgba(255, 125, 197, 0.85),
+    0 0 40px rgba(255, 90, 182, 0.45);
+}
+
+.second-line {
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.category-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.category-strip button,
+.category-pill {
+  border: 2px solid rgba(255, 245, 250, 0.42);
+  background: linear-gradient(
+    180deg,
+    rgba(102, 84, 98, 0.5),
+    rgba(68, 52, 66, 0.58)
+  );
+  border-radius: 22px;
+  min-height: 88px;
+  padding: 8px 6px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.1),
+    0 0 14px rgba(255, 181, 224, 0.18);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.category-strip button:hover,
+.category-pill:hover {
+  transform: translateY(-2px);
+}
+
+.category-strip button.active,
+.category-pill-active {
+  border-color: rgba(255, 244, 197, 0.98);
+  box-shadow:
+    0 0 18px rgba(255, 243, 184, 0.8),
+    inset 0 0 18px rgba(255, 255, 255, 0.14);
+}
+
+.category-icon {
+  font-size: 35px;
+  line-height: 1;
+}
+
+.category-text {
+  font-family: "Patrick Hand", cursive;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-align: center;
+}
+
+.closet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 16px;
+  border-radius: 32px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 224, 238, 0.34),
+    rgba(149, 124, 142, 0.34)
+  );
+  border: 2px solid rgba(255, 244, 250, 0.5);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 0 24px rgba(255, 255, 255, 0.14),
+    0 0 22px rgba(255, 176, 223, 0.16);
+  overflow: auto;
+  align-content: start;
+  min-height: 0;
+}
+
+.closet-grid button,
+.closet-card {
+  height: 120px;
+  border: 2px solid rgba(255, 245, 250, 0.5);
+  border-radius: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 239, 246, 0.38),
+    rgba(255, 221, 236, 0.26)
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 16px rgba(255, 255, 255, 0.16),
+    0 0 12px rgba(255, 176, 223, 0.12);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.closet-grid button:hover,
+.closet-card:hover {
+  transform: translateY(-2px);
+}
+
+.closet-card-selected {
+  border-color: rgba(255, 244, 197, 0.98);
+  box-shadow:
+    0 0 16px rgba(255, 243, 184, 0.85),
+    inset 0 0 16px rgba(255, 255, 255, 0.18);
+}
+
+.closet-grid img,
+.closet-item-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dashboard-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.my-doll-card {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 122, 190, 0.38),
+    rgba(133, 38, 92, 0.42)
+  );
+  border: 2px solid rgba(255, 213, 238, 0.55);
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.12),
+    0 0 18px rgba(255, 105, 180, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+.my-doll-thumb,
+.my-doll-card img {
+  width: 92px;
+  height: 92px;
+  border-radius: 18px;
+  object-fit: cover;
+  background: rgba(255, 240, 247, 0.95);
+}
+
+.my-doll-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.my-doll-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.my-doll-title,
+.my-doll-card h3 {
+  font-family: "Patrick Hand", cursive;
+  margin: 0;
+  font-size: 25px;
+  font-weight: 800;
+  color: #fff2fa;
+}
+
+.my-doll-heart {
+  font-size: 28px;
+  color: #ffd1eb;
+}
+
+.my-doll-subtitle,
+.my-doll-card p {
+  font-family: "Patrick Hand", cursive;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(255, 244, 250, 0.92);
+}
+
+.my-doll-progress {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 205, 230, 0.28);
+  overflow: hidden;
+}
+
+.my-doll-progress-fill {
+  width: 54%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 160, 220, 1),
+    rgba(255, 120, 200, 1)
+  );
+  box-shadow: 0 0 10px rgba(255, 145, 210, 0.45);
+}
+
+.action-stack,
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.top-action-btn,
+.actions button {
+  font-family: "Patrick Hand", cursive;
+  min-height: 74px;
+  border: 2px solid rgba(255, 220, 240, 0.62);
+  border-radius: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 116, 188, 0.7),
+    rgba(170, 54, 116, 0.76)
+  );
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 16px rgba(255, 255, 255, 0.12),
+    0 0 18px rgba(255, 110, 190, 0.16);
+}
+
+.top-action-icon {
+  font-family: "Patrick Hand", cursive;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.wide-action-btn {
+  grid-column: 1 / -1;
+}
+
+/* RIGHT */
+
+.doll-stage {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  min-height: 0;
+  padding: 4px 8px 12px;
+}
+
+.brand-title-wrap {
+  width: 100%;
+  text-align: center;
+  margin-top: 2px;
+  margin-bottom: 10px;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: "Cheri", cursive;
+  font-size: 95px;
+  font-style: italic;
+  font-weight: 900;
+  color: #ffd8ec;
+  text-shadow:
+    0 0 10px rgba(255, 196, 230, 0.98),
+    0 0 28px rgba(255, 111, 196, 0.8),
+    0 0 44px rgba(255, 111, 196, 0.34);
+}
+
+.mix-match-title {
+  margin-top: -10px;
+  font-family: "Cheri", cursive;
+  font-size: 40px;
+  font-weight: 900;
+  color: #ffd6ec;
+  text-shadow:
+    0 0 8px rgba(255, 176, 223, 0.9),
+    0 0 18px rgba(255, 111, 196, 0.6);
+}
+
+.doll-area {
+  position: relative;
+  width: min(100%, 880px);
+  height: 720px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: visible;
+}
+
+.doll-area::after {
+  content: "";
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 120, 195, 0.22),
+    rgba(255, 120, 195, 0.08),
+    transparent 72%
+  );
+  bottom: 110px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.doll-video,
+.doll-area video:first-child {
+  position: absolute;
+  height: 750px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  z-index: 3;
+  pointer-events: none;
+  bottom: -20px;
+  filter:
+    brightness(1.02)
+    saturate(1.02)
+    drop-shadow(0 18px 30px rgba(0, 0, 0, 0.22));
+}
+
+.look-background-image {
+  position: absolute;
+  bottom: -24px;
+  width: 700px;
+  height: 1000px;
+  width: auto;
+  object-fit: contain;
+  z-index: 4;
+  pointer-events: none;
+  background: transparent !important;
+  filter:
+    drop-shadow(0 0 18px rgba(255, 95, 190, 0.65))
+    drop-shadow(0 0 44px rgba(255, 95, 190, 0.28));
+  mix-blend-mode: normal;
+}
+
+.pet-video {
+  position: absolute;
+  bottom: 34px;
+  right: 80px;
+  height: 350px;
+  width: auto;
+  object-fit: contain;
+  z-index: 5;
+  pointer-events: none;
+  background: transparent !important;
+  filter:
+    drop-shadow(0 0 12px rgba(255, 170, 225, 0.75))
+    drop-shadow(0 0 28px rgba(255, 170, 225, 0.3));
+  mix-blend-mode: normal;
+}
+
+.selected-items-preview {
+  position: absolute;
+  top: 70px;
+  right: -80px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 7;
+  max-height: 560px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.selected-preview-card {
+  width: 112px;
+  height: 112px;
+  border-radius: 24px;
+  padding: 10px;
+  background: rgba(255, 229, 240, 0.34);
+  border: 2px solid rgba(255, 245, 250, 0.46);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 0 14px rgba(255, 255, 255, 0.15),
+    0 0 16px rgba(255, 176, 223, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.selected-preview-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.looks-row {
+  width: 100%;
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 0;
+}
+
+.look-btn {
+  min-height: 64px;
+  font-family: "Cheri", cursive;
+  border: 8px dotted purple;
+  border-radius: 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 214, 233, 0.96),
+    rgba(211, 126, 176, 0.88)
+  );
+  color: white;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 16px rgba(255, 255, 255, 0.18),
+    0 0 18px rgba(255, 176, 223, 0.18);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.look-btn:hover {
+  transform: translateY(-2px);
+}
+
+.look-btn-active {
+  border-color: rgba(255, 244, 197, 0.98);
+  box-shadow:
+    0 0 18px rgba(255, 243, 184, 0.86),
+    inset 0 0 16px rgba(255, 255, 255, 0.18);
+}
+
+.reset-look-btn {
+  grid-column: 1 / -1;
+}
+
+.bottom-actions {
+  width: 100%;
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.glam-btn {
+  font-family: "Patrick Hand", cursive;
+  min-height: 72px;
+  border: 2px solid rgba(255, 245, 250, 0.7);
+  border-radius: 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 214, 233, 0.96),
+    rgba(211, 126, 176, 0.88)
+  );
+  color: white;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 16px rgba(255, 255, 255, 0.18),
+    0 0 18px rgba(255, 176, 223, 0.18);
+}
+
+/* CHAT BAR */
+
+.left-bottom-bar {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  position: relative;
+  display: grid;
+  grid-template-columns: 200px 1fr 150px;
+  gap: 22px;
+  padding: 24px;
+  min-height: 180px;
+  border-radius: 40px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 220, 236, 0.58),
+    rgba(177, 133, 157, 0.58)
+  );
+  border: 6px solid rgba(255, 236, 246, 0.8);
+  backdrop-filter: blur(14px);
+  align-items: center;
+  overflow: visible;
+  z-index: 2;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.chat-dot {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(255, 247, 251, 1),
+    rgba(255, 196, 227, 1) 58%,
+    rgba(234, 126, 186, 1) 100%
+  );
+  box-shadow:
+    0 0 14px rgba(255, 173, 216, 0.75),
+    0 0 26px rgba(255, 173, 216, 0.42);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.dot1 { top: -12px; left: 56px; }
+.dot2 { top: -12px; right: 56px; }
+.dot3 { top: 50%; left: -12px; transform: translateY(-50%); }
+.dot4 { top: 50%; right: -12px; transform: translateY(-50%); }
+.dot5 { bottom: -12px; left: 56px; }
+.dot6 { bottom: -12px; right: 56px; }
+.dot7 { top: -12px; left: 50%; transform: translateX(-50%); }
+.dot8 { bottom: -12px; left: 50%; transform: translateX(-50%); }
+
+.bottom-doll-card {
+  width: 200px;
+  height: 200px;
+  border-radius: 36px;
+  overflow: hidden;
+  background: rgba(255, 240, 247, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.bottom-doll-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chat-panel {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-self: center;
+  z-index: 2;
+}
+
+.chat-input {
+  font-family: "Patrick Hand", cursive;
+  width: 100%;
+  min-width: 0;
+  height: 60px;
+  border-radius: 28px;
+  padding: 0 20px;
+  background: rgba(255, 255, 255, 0.98);
+  color: #8f7d88;
+  font-size: 20px;
+  border: 8px solid #efb2d0;
+  box-shadow:
+    0 0 0 3px rgba(161, 104, 134, 0.25),
+    0 6px 14px rgba(255, 175, 214, 0.14);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.chat-input::placeholder {
+  font-family: "Patrick Hand", cursive;
+  color: #9f8c97;
+}
+
+.chat-message {
+  font-family: "Patrick Hand", cursive;
+  min-height: 20px;
+  color: #fff4fa;
+  font-size: 18px;
+  line-height: 1.2;
+  padding-left: 8px;
+  text-shadow: 0 0 8px rgba(255, 186, 224, 0.35);
+}
+
+.chat-send {
+  font-family: "Patrick Hand", cursive;
+  width: 120px;
+  height: 90px;
+  border: none;
+  border-radius: 28px;
+  background: rgba(255, 236, 245, 0.95);
+  color: #b03b79;
+  font-size: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  flex-shrink: 0;
+  z-index: 20;
+  position: relative;
+  pointer-events: auto;
+  box-shadow:
+    inset 0 0 14px rgba(255, 255, 255, 0.18),
+    0 0 14px rgba(255, 176, 223, 0.14);
+  transition: transform 0.15s ease;
+}
+
+.chat-send:hover {
+  transform: translateY(-2px);
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  padding: 10px;
+  border-radius: 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(120, 22, 70, 0.56),
+    rgba(70, 12, 42, 0.62)
+  );
+  border: 2px solid rgba(255, 215, 238, 0.42);
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.08),
+    0 0 18px rgba(255, 110, 190, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.bottom-nav-item {
+  font-family: "Patrick Hand", cursive;
+  border: none;
+  background: transparent;
+  color: rgba(255, 223, 241, 0.9);
+  min-height: 92px;
+  border-radius: 18px;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.bottom-nav-item.active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 114, 188, 0.75),
+    rgba(171, 55, 118, 0.75)
+  );
+  color: white;
+  box-shadow:
+    inset 0 0 16px rgba(255, 255, 255, 0.12),
+    0 0 18px rgba(255, 110, 190, 0.22);
+}
+
+.bottom-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffb3e6;
+  line-height: 1;
+  filter:
+    drop-shadow(0 0 6px rgba(255, 170, 225, 0.9))
+    drop-shadow(0 0 16px rgba(255, 120, 200, 0.7))
+    drop-shadow(0 0 30px rgba(255, 90, 190, 0.5));
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease,
+    color 0.2s ease;
+}
+
+.bottom-nav-item:hover .bottom-nav-icon {
+  transform: scale(1.12);
+  color: #ffd8f1;
+  filter:
+    drop-shadow(0 0 10px rgba(255, 210, 240, 1))
+    drop-shadow(0 0 24px rgba(255, 130, 210, 0.95))
+    drop-shadow(0 0 40px rgba(255, 100, 200, 0.75));
+}
+
+.bottom-nav-item.active .bottom-nav-icon {
+  color: #ffe6f7;
+  filter:
+    drop-shadow(0 0 12px rgba(255, 220, 245, 1))
+    drop-shadow(0 0 28px rgba(255, 150, 220, 1))
+    drop-shadow(0 0 46px rgba(255, 100, 200, 0.85));
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1180px) {
+  .screen {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto auto;
+  }
+
+  .closet-shell {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .doll-stage {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .dashboard-top {
+    grid-template-columns: 1fr;
+  }
+
+  .doll-area {
+    width: min(100%, 780px);
+    height: 640px;
+  }
+
+  .doll-video,
+  .doll-area video:first-child {
+    width: 500px;
+  }
+
+  .look-background-image {
+    width: 560px;
+  }
+
+  .selected-items-preview {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 14px;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .pet-video {
+    right: 24px;
+  }
+
+  .bottom-nav {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .screen {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .category-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .closet-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .looks-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fashion-title {
+    font-size: 42px;
+  }
+
+  .brand-title {
+    font-size: 44px;
+  }
+
+  .mix-match-title {
+    font-size: 24px;
+  }
+
+  .left-bottom-bar {
+    grid-template-columns: 90px 1fr 74px;
+    min-height: 170px;
+    padding: 16px;
+  }
+
+  .bottom-doll-card {
+    width: 90px;
+    height: 90px;
+    border-radius: 22px;
+  }
+
+  .chat-send {
+    font-family: "Patrick Hand", cursive;
+    width: 74px;
+    height: 90px;
+    border-radius: 22px;
+    font-size: 32px;
+  }
+
+  .chat-input {
+    font-family: "Patrick Hand", cursive;
+    height: 56px;
+    font-size: 15px;
+    border-width: 4px;
+    border-radius: 20px;
+  }
+
+  .doll-area {
+    width: min(100%, 560px);
+    height: 520px;
+  }
+
+  .doll-video,
+  .doll-area video:first-child {
+    width: 360px;
+  }
+
+  .look-background-image {
+    width: 400px;
+  }
+
+  .pet-video {
+    width: 100px;
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .selected-preview-card {
+    width: 92px;
+    height: 92px;
+  }
+
+  .my-doll-card {
+    grid-template-columns: 72px 1fr;
+  }
+
+  .my-doll-thumb {
+    width: 72px;
+    height: 72px;
+  }
+
+  .action-stack,
+  .actions {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.demo-panel {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 28px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 210, 232, 0.28),
+    rgba(146, 92, 123, 0.3)
+  );
+  border: 2px solid rgba(255, 236, 246, 0.45);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.1),
+    0 0 18px rgba(255, 176, 223, 0.12);
+}
+
+.demo-title {
+  font-family: "Patrick Hand", cursive;
+  margin: 0;
+  font-size: 45px;
+  font-weight: 900;
+  color: #ffd9f0;
+  text-shadow:
+    0 0 10px rgba(255, 199, 232, 0.95),
+    0 0 24px rgba(255, 125, 197, 0.85),
+    0 0 40px rgba(255, 90, 182, 0.45);
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.demo-card {
+  font-family: "Patrick Hand", cursive;
+  min-height: 120px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+  font-size: 25px;
+  font-weight: 800;
+  color: white;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 239, 246, 0.24),
+    rgba(255, 221, 236, 0.18)
+  );
+  border: 2px solid rgba(255, 245, 250, 0.38);
+  box-shadow:
+    inset 0 0 16px rgba(255, 255, 255, 0.12),
+    0 0 12px rgba(255, 176, 223, 0.1);
+}
+
+.preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(20, 0, 15, 0.88);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.preview-back-btn {
+  align-self: flex-start;
+  margin-bottom: 20px;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 2px solid rgba(255, 245, 250, 0.7);
+  border-radius: 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 214, 233, 0.96),
+    rgba(211, 126, 176, 0.88)
+  );
+  color: white;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 16px rgba(255, 255, 255, 0.18),
+    0 0 18px rgba(255, 176, 223, 0.18);
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* 🎀 CARD */
+.preview-card {
+  padding: 16px;
+  border-radius: 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 224, 238, 0.34),
+    rgba(149, 124, 142, 0.34)
+  );
+  border: 20px dotted rgba(255, 244, 250, 0.5);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 0 24px rgba(255, 255, 255, 0.14),
+    0 0 22px rgba(255, 176, 223, 0.16);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ✨ HOVER */
+.preview-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow:
+    0 0 25px rgba(255, 170, 225, 0.45),
+    0 12px 30px rgba(0, 0, 0, 0.35);
+
+  animation: previewBounce 0.4s ease;
+}
+
+/* 💖 IMAGE */
+.preview-look-image {
+  width: 100%;
+  max-width: 300px;
+  height: 800px;
+  object-fit: cover;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* ✨ GLOW ON HOVER */
+.preview-card:hover .preview-look-image {
+  transform: scale(1.05);
+  filter:
+    drop-shadow(0 0 16px rgba(255, 160, 220, 0.9))
+    drop-shadow(0 0 34px rgba(255, 120, 200, 0.6));
+}
+
+/* 📝 LABEL */
+.preview-label {
+  margin-top: 10px;
+  text-align: center;
+  font-family: "Patrick Hand", cursive;
+  font-size: 24px;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 0 8px rgba(255, 186, 224, 0.35);
+}
+
+/* 🎀 BOUNCE */
+@keyframes previewBounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-16px) scale(1.07);
+  }
+  100% {
+    transform: translateY(-10px) scale(1.05);
+  }
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 900px) {
+  .preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .preview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.saved-looks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.saved-look-card {
+  min-height: 220px;
+  border-radius: 22px;
+  padding: 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 239, 246, 0.24),
+    rgba(255, 221, 236, 0.18)
+  );
+  border: 2px solid rgba(255, 245, 250, 0.38);
+  box-shadow:
+    inset 0 0 16px rgba(255, 255, 255, 0.12),
+    0 0 12px rgba(255, 176, 223, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.saved-look-item {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.coming-section .demo-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.coming-section .demo-card::after {
+  content: "COMING SOON";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 16px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  color: white;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 170, 225, 0.95),
+    rgba(255, 110, 200, 0.85)
+  );
+  box-shadow:
+    0 0 10px rgba(255, 170, 225, 0.7),
+    0 0 20px rgba(255, 110, 200, 0.4);
+}
